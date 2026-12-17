@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Smart Campus Maintenance</title><link rel="stylesheet" href="style.css"></head>
+<body><header><h1>Smart Campus Service & Maintenance</h1><p>Report issues • Track repairs • Keep campus running</p></header>
+<main><section class="stats"><article><b id="users">0</b><span>Users</span></article><article><b id="assets">0</b><span>Assets</span></article><article><b id="pending">0</b><span>Pending</span></article><article><b id="resolved">0</b><span>Resolved</span></article></section>
+<section class="panel"><h2>Create maintenance request</h2><form id="requestForm"><input id="title" placeholder="Issue title" required><textarea id="description" placeholder="Describe the issue" required></textarea><select id="priority"><option>LOW</option><option selected>MEDIUM</option><option>HIGH</option></select><input id="userId" type="number" placeholder="Your user ID" required><input id="assetId" type="number" placeholder="Asset ID" required><button>Create request</button></form><p id="message"></p></section>
+<section class="panel"><div class="heading"><h2>Service requests</h2><button onclick="loadRequests()">Refresh</button></div><div class="tablewrap"><table><thead><tr><th>ID</th><th>Issue</th><th>Priority</th><th>Status</th><th>Asset</th><th>Created</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</main><script src="app.js"></script></body></html>

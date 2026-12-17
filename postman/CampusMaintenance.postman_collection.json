@@ -1,0 +1,190 @@
+{
+  "info": {
+    "name": "Campus Maintenance API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Departments",
+      "item": [
+        {
+          "name": "Create department",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"departmentName\": \"Computer Science\", \"building\": \"Block A\", \"floor\": 2}"
+            },
+            "url": "{{baseUrl}}/api/departments"
+          }
+        },
+        {
+          "name": "List departments",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/departments"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Create faculty",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Rahul Sharma\", \"email\": \"rahul@gmail.com\", \"password\": \"change-this\", \"phone\": \"9876543210\", \"role\": \"FACULTY\", \"department\": {\"departmentId\": 1}}"
+            },
+            "url": "{{baseUrl}}/api/users"
+          }
+        },
+        {
+          "name": "Create technician",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Technician One\", \"email\": \"tech@gmail.com\", \"password\": \"change-this\", \"phone\": \"9876543211\", \"role\": \"TECHNICIAN\", \"department\": {\"departmentId\": 1}}"
+            },
+            "url": "{{baseUrl}}/api/users"
+          }
+        },
+        {
+          "name": "List users",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/users"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Assets",
+      "item": [
+        {
+          "name": "Create asset",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"assetName\": \"Dell Desktop\", \"assetCode\": \"CS-DESK-101\", \"assetType\": \"COMPUTER\", \"department\": {\"departmentId\": 1}, \"location\": \"Lab 1\", \"purchaseDate\": \"2025-06-15\", \"assetStatus\": \"ACTIVE\"}"
+            },
+            "url": "{{baseUrl}}/api/assets"
+          }
+        },
+        {
+          "name": "List assets",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/assets"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Service Requests",
+      "item": [
+        {
+          "name": "Create request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\": \"Computer Not Starting\", \"description\": \"Desktop is not booting.\", \"priority\": \"HIGH\", \"user\": {\"userId\": 1}, \"asset\": {\"assetId\": 1}}"
+            },
+            "url": "{{baseUrl}}/api/requests"
+          }
+        },
+        {
+          "name": "Assign technician",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/requests/1/assign/2"
+          }
+        },
+        {
+          "name": "Update status to IN_PROGRESS (after assignment)",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/requests/1/status/IN_PROGRESS"
+          }
+        },
+        {
+          "name": "List requests",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/requests"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Maintenance Updates",
+      "item": [
+        {
+          "name": "Add update",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"request\": {\"requestId\": 1}, \"technician\": {\"userId\": 2}, \"updateDescription\": \"Checked power supply.\", \"updatedStatus\": \"IN_PROGRESS\"}"
+            },
+            "url": "{{baseUrl}}/api/maintenance-updates"
+          }
+        },
+        {
+          "name": "Request history",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/maintenance-updates/request/1"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ]
+}
